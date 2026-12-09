@@ -43,6 +43,7 @@ python straddle.py
 - Match the call and the put by strike (`sp == atm`), not by their position in the list.
 - The spot price is `cp`. `underlying_instrument.ltp` was 0 in the capture.
 - If the coming Tuesday is a market holiday, the expiry moves to the trading day before. If the Tuesday request fails, the script tries the day before.
+  This fallback only runs when the Tuesday request returns an HTTP error. I haven't checked what the API returns for a holiday date. If it returns 200, the fallback doesn't run, and only the `all_expiries[0]` check is left to correct the expiry.
 
 ## About the data
 
