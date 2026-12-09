@@ -10,14 +10,14 @@ Finds the nearest NIFTY expiry, the at-the-money (ATM) strike and the straddle p
 
 ## Run it without logging in
 
-```
+```bash
 pip install -r requirements.txt
 python straddle.py sample_response.json
 ```
 
 Expected output:
 
-```
+```text
 Expiry    20261208
 Spot      Rs 25,661.85
 ATM       25,650
@@ -31,7 +31,7 @@ Straddle  Rs 334.95 per unit, Rs 21,771.75 per lot of 65
 1. Log in to get a session token. The steps are in Part 1 of my submission doc.
 2. Set the two environment variables and run the script with no arguments:
 
-```
+```bash
 export NUBRA_SESSION_TOKEN='<SESSION_TOKEN>'
 export NUBRA_DEVICE_ID='<YOUR_DEVICE_ID>'
 python straddle.py
@@ -40,6 +40,7 @@ python straddle.py
 ## Things to know
 
 - Prices and strikes come ×100: `ltp` 19620 is ₹196.20 and `sp` 2565000 is 25,650.
+- Greeks (`delta`, `theta`…) are not ×100: they are already in normal units (ATM call `theta` −20.69 is rupees). Don't divide everything by 100.
 - Match the call and the put by strike (`sp == atm`), not by their position in the list.
 - The spot price is `cp`. `underlying_instrument.ltp` was 0 in the capture.
 - If the coming Tuesday is a market holiday, the expiry moves to the trading day before. If the Tuesday request fails, the script tries the day before.
